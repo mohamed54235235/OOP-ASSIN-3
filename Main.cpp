@@ -19,7 +19,7 @@ int main()
     while (true) 
     {
         std::cout << "\n==============================\n"
-                  << " FCAI Board Games Menu\n"
+                  << " Board Games Menu\n"
                   << "==============================\n"
                   << "1. Memory Tic-Tac-Toe (3x3)\n"
                   << "0. Exit\n"
