@@ -15,15 +15,15 @@ void play_memory_xo()
     game.run();
 }
 
-
-void play_infinity_xo() {
+void play_infinity_xo() 
+{
     auto ui    = std::make_shared<player2>();
     auto board = std::make_shared<GameBoard>();
 
     auto players = ui->setup_players();                
     bgf::GameEngine<char> engine(board, players, ui);  
     engine.run();
-
+}
 
 int main() 
 {
@@ -33,6 +33,7 @@ int main()
                   << " Board Games Menu\n"
                   << "==============================\n"
                   << "1. Memory Tic-Tac-Toe (3x3)\n"
+                  << "2. Infinity Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -50,16 +51,14 @@ int main()
         {
             play_memory_xo();
         }
-        elif (choice == 2)
+        else if (choice == 2)
         {
-            play_infinity_xo()
-        {
+            play_infinity_xo();
+        }
         else
         {
             std::cout << "Invalid choice. Try again.\n";
         }
-    }
+    }   
     return 0;
 }
-//g++ -std=c++17 main.cpp "game 13.cpp" -o memory_game.exe
-//./memory_game.exe

@@ -13,26 +13,26 @@ bool GameBoard::update_board(const bgf::Move<char> &move) {
     history.push_back({x,y});
     n_moves++;
 
-    if (!has_won(move.get_symbol()) && history.size() > 6) {
+    if (history.size() > 6) {
         board[history.front().first][history.front().second] = ' ';
         history.pop_front();
     }
     return true;
 }
 
-bool GameBoard::has_won(char symbol) const{
-    for ( int i =0; i < 3 ; i++) {
+bool GameBoard::has_won(char symbol) const {
+    for (int i = 0; i < 3; i++) {
         if (board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) {
             return true;
         }
         if (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol) {
             return true;
         }
-        return  (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) || (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol);
-
     }
 
-}
+    return (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
+           (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol);
+}   
 
 bool GameBoard::is_win(const bgf::Player<char>& p) const {
     return has_won(p.get_symbol());
@@ -88,7 +88,7 @@ std::optional<bgf::Move<char>> player1::choose_move() {
     int bestScore = -1000;
 
     for (const auto& move : real->get_valid_moves(me)) {
-        GameBoard next = *real;         // private copy
+        GameBoard next = *real;         
         next.update_board(move);
         int score = minmax(next, depth_limit - 1, false, me, opp);
         if (score > bestScore) { bestScore = score; bestMove = move; }
@@ -108,23 +108,27 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> player2::setup_players() {
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
+        while (type == bgf::PlayerType::AI) {
+            display_message("Smart AI is not available for this game. Please choose 1 (Human) or 2 (Random Computer).");
+            type = prompt_player_type(label);
+        }
+
         if (type == bgf::PlayerType::RANDOM)
             players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, symbols[i]);
-        else if (type == bgf::PlayerType::AI)
-            players[i] = std::make_shared<player1>(name, symbols[i]);
         else
-            players[i] = std::make_shared<bgf::Player<char>>(name, symbols[i], type);
+            players[i] = std::make_shared<bgf::Player<char>>(name, symbols[i], bgf::PlayerType::HUMAN);
     }
     return players;
 }
 
 std::optional<bgf::Move<char>> player2::get_human_move(const bgf::Player<char>& p) {
-    std::cout << p.get_name() << " (" << p.get_symbol() << ") enter row and col (0-2): ";
     int x, y;
-    if (!(std::cin >> x >> y)) {
+    std::cout << p.get_name() << " (" << p.get_symbol() << ") enter row and col (0-2): ";
+
+    while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        return std::nullopt;
+        std::cout << "Invalid input. Please enter two numbers between 0 and 2: ";
     }
     return bgf::Move<char>(x, y, p.get_symbol());
 }
