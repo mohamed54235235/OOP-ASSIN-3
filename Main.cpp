@@ -62,3 +62,7 @@ int main()
     }   
     return 0;
 }
+
+
+// g++ -std=c++17 Main.cpp "game 13.cpp" Game_11.cpp -o board_games.exe
+//.\board_games.exe
