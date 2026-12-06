@@ -14,6 +14,16 @@ void play_memory_xo()
     game.run();
 }
 
+
+void play_infinity_xo() {
+    auto ui    = std::make_shared<player2>();
+    auto board = std::make_shared<GameBoard>();
+
+    auto players = ui->setup_players();                
+    bgf::GameEngine<char> engine(board, players, ui);  
+    engine.run();
+
+
 int main() 
 {
     while (true) 
@@ -39,7 +49,11 @@ int main()
         {
             play_memory_xo();
         }
-        else 
+        elif (choice == 2)
+        {
+            play_infinity_xo()
+        {
+        else
         {
             std::cout << "Invalid choice. Try again.\n";
         }
