@@ -4,8 +4,9 @@
 #include <limits>
 #include <memory>
 #include "Game_11.h"
+#include "Game3.h"
 
-void play_memory_xo() 
+void play_memory_xo()
 {
     auto ui = std::make_shared<MemoryConsoleUI>();
     auto board = std::make_shared<MemoryBoard>();
@@ -15,39 +16,53 @@ void play_memory_xo()
     game.run();
 }
 
-void play_infinity_xo() 
+void play_infinity_xo()
 {
-    auto ui    = std::make_shared<player2>();
+    auto ui = std::make_shared<player2>();
     auto board = std::make_shared<GameBoard>();
 
-    auto players = ui->setup_players();                
-    bgf::GameEngine<char> engine(board, players, ui);  
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
 }
 
-int main() 
+void play_five_by_five_xo()
 {
-    while (true) 
+    auto ui = std::make_shared<FiveByFiveConsoleUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+
+    std::cout << "Final Score -> X: " << board->count_three_in_row('X') << " | O: " << board->count_three_in_row('O') << "\n";
+}
+
+int main()
+{
+    while (true)
     {
         std::cout << "\n==============================\n"
                   << " Board Games Menu\n"
                   << "==============================\n"
                   << "1. Memory Tic-Tac-Toe (3x3)\n"
                   << "2. Infinity Tic-Tac-Toe\n"
+                  << "3. 5x5_Tic_Tac_Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
         int choice;
-        if (!(std::cin >> choice)) 
+        if (!(std::cin >> choice))
         {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             continue;
         }
 
-        if (choice == 0) break;
+        if (choice == 0)
+            break;
 
-        if (choice == 1) 
+        if (choice == 1)
         {
             play_memory_xo();
         }
@@ -55,14 +70,17 @@ int main()
         {
             play_infinity_xo();
         }
+        else if (choice == 3)
+        {
+            play_five_by_five_xo();
+        }
         else
         {
             std::cout << "Invalid choice. Try again.\n";
         }
-    }   
+    }
     return 0;
 }
 
-
-// g++ -std=c++17 Main.cpp "game 13.cpp" Game_11.cpp -o board_games.exe
+// g++ -std=c++17 Main.cpp "game 13.cpp" Game_11.cpp Game3.cpp -o board_games.exe
 //.\board_games.exe
