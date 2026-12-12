@@ -5,6 +5,7 @@
 #include <memory>
 #include "Game_11.h"
 #include "Game3.h"
+#include "game5.h"
 
 void play_memory_xo()
 {
@@ -38,6 +39,16 @@ void play_five_by_five_xo()
     std::cout << "Final Score -> X: " << board->count_three_in_row('X') << " | O: " << board->count_three_in_row('O') << "\n";
 }
 
+void play_misere_xo()
+{
+    auto ui = std::make_shared<misereUI>();
+    auto board = std::make_shared<misereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -48,6 +59,7 @@ int main()
                   << "1. Memory Tic-Tac-Toe (3x3)\n"
                   << "2. Infinity Tic-Tac-Toe\n"
                   << "3. 5x5_Tic_Tac_Toe\n"
+                  << "4. Misere Tic-Tac-Toe (3x3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -74,6 +86,10 @@ int main()
         {
             play_five_by_five_xo();
         }
+        else if (choice == 4)
+        {
+            play_misere_xo();
+        }
         else
         {
             std::cout << "Invalid choice. Try again.\n";
@@ -82,5 +98,5 @@ int main()
     return 0;
 }
 
-// g++ -std=c++17 Main.cpp "game 13.cpp" Game_11.cpp Game3.cpp -o board_games.exe
-//.\board_games.exe
+// g++ -std=c++17 Main_6.cpp "game 13.cpp" Game_11.cpp Game3.cpp game5.cpp -o board_games.exe
+//./board_games.exe
