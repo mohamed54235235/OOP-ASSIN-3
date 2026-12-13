@@ -7,6 +7,7 @@
 #include "Game3.h"
 #include "game5.h"
 #include "Game_2.h"
+#include "game7.h"
 
 void play_memory_xo()
 {
@@ -59,6 +60,16 @@ void play_four_in_a_row(){
     engine.run();
 }
 
+void play_four_by_four_xo()
+{
+    auto ui = std::make_shared<initialUI>();
+    auto board = std::make_shared<initialBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -71,6 +82,7 @@ int main()
                   << "3. 5x5_Tic_Tac_Toe\n"
                   << "4. Misere Tic-Tac-Toe\n"
                   << "5. Four in a row\n" 
+                  << "6. 4x4 Moving Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -104,7 +116,11 @@ int main()
         else if (choice == 5)
         {
             play_four_in_a_row();
-        }                        
+        } 
+        else if (choice == 6)
+        {
+            play_four_by_four_xo();
+        }
         else
         {
             std::cout << "Invalid choice. Try again.\n";
@@ -113,5 +129,5 @@ int main()
     return 0;
 }
 
-// g++ -std=c++17 Main_6.cpp "game 13.cpp" Game_11.cpp Game3.cpp game5.cpp -o board_games.exe
+//g++ -std=c++17 Main.cpp "game 13.cpp" Game_11.cpp Game3.cpp game5.cpp Game6.cpp game7.cpp Game_2.cpp -o board_games.exe
 //./board_games.exe
