@@ -6,6 +6,7 @@
 #include "Game_11.h"
 #include "Game3.h"
 #include "game5.h"
+#include "Game_2.h"
 
 void play_memory_xo()
 {
@@ -49,6 +50,15 @@ void play_misere_xo()
     engine.run();
 }
 
+void play_four_in_a_row(){
+    auto ui    = std::make_shared<FIR_ConsoleUI>();
+    auto board = std::make_shared<FIR_Board>();
+
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -60,6 +70,7 @@ int main()
                   << "2. Infinity Tic-Tac-Toe\n"
                   << "3. 5x5_Tic_Tac_Toe\n"
                   << "4. Misere Tic-Tac-Toe\n"
+                  << "5. Four in a row\n" 
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -90,6 +101,10 @@ int main()
         {
             play_misere_xo();
         }
+        else if (choice == 5)
+        {
+            play_four_in_a_row();
+        }                        
         else
         {
             std::cout << "Invalid choice. Try again.\n";
