@@ -9,6 +9,7 @@
 #include "Game_2.h"
 #include "game7.h"
 #include "Game6.h"
+#include "Game 4.h"
 
 void play_memory_xo()
 {
@@ -81,6 +82,16 @@ void play_diamond_xo()
     engine.run();
 }
 
+void play_word_xo()
+{
+    auto ui = std::make_shared<WordConsoleUI>();
+    auto board = std::make_shared<WordBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -95,6 +106,7 @@ int main()
                   << "5. Four in a row\n"
                   << "6. 4x4 Moving Tic-Tac-Toe\n"
                   << "7. Diamond Tic-Tac-Toe\n"
+                  << "8. word-xo\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -136,6 +148,10 @@ int main()
         else if (choice == 7)
         {
             play_diamond_xo();
+        }
+        else if (choice == 8)
+        {
+            play_word_xo();
         }
         else
         {
