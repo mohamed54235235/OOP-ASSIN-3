@@ -8,7 +8,8 @@
 #include "game5.h"
 #include "Game_2.h"
 #include "game7.h"
-#include "Game6.h"
+#include "game6.h"
+#include "game9.h"
 
 void play_memory_xo()
 {
@@ -81,6 +82,16 @@ void play_diamond_xo()
     engine.run();
 }
 
+void play_numerical_xo()
+{
+    auto ui = std::make_shared<NumericalUI>();
+    auto board = std::make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -95,6 +106,7 @@ int main()
                   << "5. Four in a row\n"
                   << "6. 4x4 Moving Tic-Tac-Toe\n"
                   << "7. Diamond Tic-Tac-Toe\n"
+                  << "8. Numerical Tic-Tac-Toe (Sum 15)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -136,6 +148,10 @@ int main()
         else if (choice == 7)
         {
             play_diamond_xo();
+        }
+        else if (choice == 8)
+        {
+            play_numerical_xo();
         }
         else
         {
