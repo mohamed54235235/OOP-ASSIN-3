@@ -1,5 +1,4 @@
 #include "BoardGame_Framework.h"
-#include "game 13.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -11,6 +10,7 @@
 #include "Game6.h"
 #include "Game 4.h"
 #include "Game_1.h"
+#include "game 13.h"
 
 void play_memory_xo()
 {
@@ -93,8 +93,9 @@ void play_word_xo()
     engine.run();
 }
 
-void play_SUS() {
-    auto ui    = std::make_shared<SUS_Player2>();
+void play_SUS()
+{
+    auto ui = std::make_shared<SUS_Player2>();
     auto board = std::make_shared<SUS_Board>();
 
     auto players = ui->setup_players();
@@ -167,7 +168,7 @@ int main()
         else if (choice == 9)
         {
             play_SUS();
-        }    
+        }
         else
         {
             std::cout << "Invalid choice. Try again.\n";
@@ -176,5 +177,5 @@ int main()
     return 0;
 }
 
-// g++ -std=c++17 Main.cpp "game 13.cpp" Game_11.cpp Game3.cpp game5.cpp Game_2.cpp game7.cpp game6.cpp "Game 4.cpp" -o board_games.exe
+// g++ -std=c++17 Main.cpp "game 13.cpp" Game_11.cpp Game3.cpp game5.cpp Game_2.cpp game7.cpp game6.cpp "Game 4.cpp" Game_1.cpp -o board_games.exe
 // .\board_games.exe
