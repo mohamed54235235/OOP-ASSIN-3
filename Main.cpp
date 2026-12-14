@@ -10,6 +10,7 @@
 #include "game7.h"
 #include "Game6.h"
 #include "Game 4.h"
+#include "Game_1.h"
 
 void play_memory_xo()
 {
@@ -92,6 +93,15 @@ void play_word_xo()
     engine.run();
 }
 
+void play_SUS() {
+    auto ui    = std::make_shared<SUS_Player2>();
+    auto board = std::make_shared<SUS_Board>();
+
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -107,6 +117,7 @@ int main()
                   << "6. 4x4 Moving Tic-Tac-Toe\n"
                   << "7. Diamond Tic-Tac-Toe\n"
                   << "8. word-xo\n"
+                  << "9. SUS\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -153,6 +164,10 @@ int main()
         {
             play_word_xo();
         }
+        else if (choice == 9)
+        {
+            play_SUS();
+        }    
         else
         {
             std::cout << "Invalid choice. Try again.\n";
