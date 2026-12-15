@@ -7,9 +7,10 @@
 #include "game5.h"
 #include "Game_2.h"
 #include "game7.h"
-#include "Game6.h"
+#include "game6.h"
 #include "Game 4.h"
 #include "Game_1.h"
+#include "game9.h"
 #include "game 13.h"
 
 void play_memory_xo()
@@ -73,6 +74,7 @@ void play_four_by_four_xo()
     bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
 }
+
 void play_diamond_xo()
 {
     auto ui = std::make_shared<DiamondConsoleUI>();
@@ -103,6 +105,16 @@ void play_SUS()
     engine.run();
 }
 
+void play_numerical_xo()
+{
+    auto ui = std::make_shared<NumericalUI>();
+    auto board = std::make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -119,6 +131,7 @@ int main()
                   << "7. Diamond Tic-Tac-Toe\n"
                   << "8. word-xo\n"
                   << "9. SUS\n"
+                  << "10. Numerical Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -169,6 +182,10 @@ int main()
         {
             play_SUS();
         }
+        else if (choice == 10)
+        {
+            play_numerical_xo();
+        }
         else
         {
             std::cout << "Invalid choice. Try again.\n";
@@ -177,5 +194,5 @@ int main()
     return 0;
 }
 
-// g++ -std=c++17 Main.cpp "game 13.cpp" Game_11.cpp Game3.cpp game5.cpp Game_2.cpp game7.cpp game6.cpp "Game 4.cpp" Game_1.cpp -o board_games.exe
+// g++ -std=c++17 Main.cpp "game 13.cpp" Game_11.cpp Game3.cpp game5.cpp Game_2.cpp game7.cpp game6.cpp "Game 4.cpp" Game_1.cpp game9.cpp -o board_games.exe
 // .\board_games.exe
