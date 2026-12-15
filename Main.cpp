@@ -12,6 +12,7 @@
 #include "Game_1.h"
 #include "game9.h"
 #include "game 13.h"
+#include "Game_8.h"
 
 void play_memory_xo()
 {
@@ -115,6 +116,15 @@ void play_numerical_xo()
     engine.run();
 }
 
+void play_PYR() {
+    auto ui    = std::make_shared<PYR_Player2>();
+    auto board = std::make_shared<PYR_Board>();
+
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 int main()
 {
     while (true)
@@ -132,6 +142,7 @@ int main()
                   << "8. word-xo\n"
                   << "9. SUS\n"
                   << "10. Numerical Tic-Tac-Toe\n"
+                  << "11. Pyramid Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -186,6 +197,10 @@ int main()
         {
             play_numerical_xo();
         }
+        else if (choice == 11)
+        {
+            play_PYR();
+        }       
         else
         {
             std::cout << "Invalid choice. Try again.\n";
