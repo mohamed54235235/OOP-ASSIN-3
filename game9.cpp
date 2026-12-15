@@ -1,7 +1,7 @@
 #include "game9.h"
-#include <algorithm>
 #include <iostream>
 #include <limits>
+#include <string>
 
 NumericalBoard::NumericalBoard() : bgf::Board<int>(3, 3, 0)
 {
@@ -137,11 +137,14 @@ std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalUI::setup_players()
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
+        while (type == bgf::PlayerType::AI)
+        {
+            display_message("Smart AI is not available for this game. Please choose 1 (Human) or 2 (Random Computer).");
+            type = prompt_player_type(label);
+        }
+
         if (type == bgf::PlayerType::RANDOM)
             return std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
-
-        if (type == bgf::PlayerType::AI)
-            return std::make_shared<NumericalAIPlayer>(name, symbol);
 
         return std::make_shared<bgf::Player<int>>(name, symbol, bgf::PlayerType::HUMAN);
     };
@@ -167,86 +170,4 @@ std::optional<bgf::Move<int>> NumericalUI::get_human_move(const bgf::Player<int>
     }
 
     return bgf::Move<int>(x, y, val);
-}
-
-NumericalAIPlayer::NumericalAIPlayer(std::string name, int symbol)
-    : bgf::Player<int>(std::move(name), symbol, bgf::PlayerType::AI)
-{
-}
-
-int NumericalAIPlayer::minimax(NumericalBoard& board, int depth, bool is_maximizing,
-                               int ai_sym, int opp_sym, int alpha, int beta)
-{
-    if (board.has_sum_fifteen())
-        return is_maximizing ? (-100 - depth) : (100 + depth);
-
-    if (board.n_moves == 9 || depth == 0)
-        return 0;
-
-    if (is_maximizing)
-    {
-        int best = std::numeric_limits<int>::min();
-        for (const auto& move : board.get_valid_moves(ai_sym))
-        {
-            board.update_board(move);
-            int score = minimax(board, depth - 1, false, ai_sym, opp_sym, alpha, beta);
-            board.undo_move(move);
-
-            best = std::max(best, score);
-            alpha = std::max(alpha, best);
-            if (beta <= alpha)
-                break;
-        }
-        return best;
-    }
-    else
-    {
-        int best = std::numeric_limits<int>::max();
-        for (const auto& move : board.get_valid_moves(opp_sym))
-        {
-            board.update_board(move);
-            int score = minimax(board, depth - 1, true, ai_sym, opp_sym, alpha, beta);
-            board.undo_move(move);
-
-            best = std::min(best, score);
-            beta = std::min(beta, best);
-            if (beta <= alpha)
-                break;
-        }
-        return best;
-    }
-}
-
-std::optional<bgf::Move<int>> NumericalAIPlayer::choose_move()
-{
-    auto* real = dynamic_cast<const NumericalBoard*>(get_board_ptr());
-    if (!real)
-        return std::nullopt;
-
-    int ai_sym = get_symbol();
-    int opp_sym = (ai_sym == 1) ? 2 : 1;
-
-    NumericalBoard sim = *real;
-    auto moves = sim.get_valid_moves(ai_sym);
-
-    std::optional<bgf::Move<int>> best_move;
-    int best_score = std::numeric_limits<int>::min();
-    int search_depth = 6;
-
-    for (const auto& move : moves)
-    {
-        sim.update_board(move);
-        int score = minimax(sim, search_depth - 1, false, ai_sym, opp_sym,
-                            std::numeric_limits<int>::min(),
-                            std::numeric_limits<int>::max());
-        sim.undo_move(move);
-
-        if (!best_move || score > best_score)
-        {
-            best_score = score;
-            best_move = move;
-        }
-    }
-
-    return best_move;
 }

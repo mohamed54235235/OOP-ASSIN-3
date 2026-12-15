@@ -1,7 +1,11 @@
 #pragma once
 
 #include "BoardGame_Framework.h"
+#include <array>
+#include <memory>
+#include <optional>
 #include <set>
+#include <vector>
 
 class NumericalBoard : public bgf::Board<int>
 {
@@ -11,7 +15,6 @@ class NumericalBoard : public bgf::Board<int>
 public:
     NumericalBoard();
     bool update_board(const bgf::Move<int>& move) override;
-    friend class NumericalAIPlayer;
     bool is_win(const bgf::Player<int>& player) const override;
     bool is_draw(const bgf::Player<int>& player) const override;
     bool is_lose(const bgf::Player<int>& player) const override;
@@ -26,14 +29,4 @@ public:
     NumericalUI();
     std::optional<bgf::Move<int>> get_human_move(const bgf::Player<int>& player) override;
     std::array<std::shared_ptr<bgf::Player<int>>, 2> setup_players() override;
-};
-
-class NumericalAIPlayer : public bgf::Player<int>
-{
-    int minimax(NumericalBoard& board, int depth, bool is_maximizing,
-                int ai_sym, int opp_sym, int alpha, int beta);
-
-public:
-    NumericalAIPlayer(std::string name, int symbol);
-    std::optional<bgf::Move<int>> choose_move() override;
 };
